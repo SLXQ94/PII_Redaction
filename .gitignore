@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# intermediate artifacts hold real PII (IRs, detections, mapping vaults)
+work/
+*.vault.json
+# third-party test PDFs (fetch via scripts/pressure_test.sh)
+data/test_corpus/
+# internal notes
+RESUME.md
+# never publish unredacted source renders or scan reports
+output/**/render/orig_*.png
+output/**/leak_report.json

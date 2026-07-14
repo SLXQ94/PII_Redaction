@@ -1,0 +1,7 @@
+# OCR/extraction stage — PaddleOCR world.
+# NOTE: paddlepaddle itself installs from PaddlePaddle's CPU wheel index (Dockerfile).
+# paddlex (pulled by paddleocr) hard-pins PyYAML==6.0.2 — which is why this
+# stack lives in its own container, isolated from the Presidio stack
+# (presidio-analyzer requires pyyaml>=6.0.3). Deliberate architecture.
+paddleocr[doc-parser]==3.7.0
+pymupdf>=1.24

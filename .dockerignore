@@ -1,0 +1,11 @@
+# keep build context minimal — code is volume-mounted at runtime anyway
+data/
+work/
+output/
+tests/
+scripts/
+*.md
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/

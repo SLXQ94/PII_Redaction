@@ -1,0 +1,17 @@
+Ticket #48213 (Order ON-2024-88191)
+Customer: Rashi Patil (rashhi.patil@gmail.com, +91 9876543210)
+Reported by agent Rohan Dey <rohan.dey@gmail.com> on 12/03/2024.
+
+Customer says her card 4111 1111 1111 1111 was charged twice by
+Innovate Retail Private Limited. Refund requested to SBIN0001234.
+Her PAN is NBWPS1951N and date of birth 06/05/2000 was used for KYC.
+Aadhaar shared over chat: 2345 6789 0129 (flagged, policy violation).
+Callback from IP 10.42.7.19, alternate phone +91 20 4505 3237.
+
+Shipping address: 12 Buena Monte, NCL co-operative housing society,
+Panchvati, Pashan, Pune - 411 008, Maharashtra, India.
+
+Escalated to Kushal Subbayya Hegde (DIN 00135070) at
+cs.connect@innovateretail.com / www.innovateretail.com.
+Corporate CIN U28129PN1979PLC141032. SSN on file (US customer): 536-90-4399.
+Resolution: duplicate charge of Rs 2,499.00 reversed. Ticket closed.

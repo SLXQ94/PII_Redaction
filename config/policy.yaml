@@ -1,0 +1,158 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Redaction policy — the single source of truth for WHAT gets redacted and HOW.
+# Adding a new PII type = add a recognizer (code or pattern below) + an entry here.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Entity types to redact. Key = Presidio entity_type.
+# threshold = minimum analyzer score to act on (recall/precision knob per type).
+entities:
+  PERSON:            {threshold: 0.35, fake: person}
+  EMAIL_ADDRESS:     {threshold: 0.50, fake: email}
+  PHONE_NUMBER:      {threshold: 0.40, fake: phone}
+  ORGANIZATION:      {threshold: 0.45, fake: company}     # issuer policy: REDACT (per user decision)
+  LOCATION:          {threshold: 0.40, fake: address}
+  ADDRESS:           {threshold: 0.40, fake: address}
+  IN_PAN:            {threshold: 0.40, fake: pan}
+  IN_AADHAAR:        {threshold: 0.40, fake: aadhaar}
+  IN_DIN:            {threshold: 0.40, fake: din}
+  IN_CIN:            {threshold: 0.40, fake: cin}
+  IN_IFSC:           {threshold: 0.40, fake: ifsc}
+  IN_PIN_CODE:       {threshold: 0.60, fake: pincode}     # high bar: 6-digit runs are common
+  US_SSN:            {threshold: 0.40, fake: ssn}
+  CREDIT_CARD:       {threshold: 0.40, fake: credit_card}
+  IP_ADDRESS:        {threshold: 0.40, fake: ip}
+  DATE_OF_BIRTH:     {threshold: 0.40, fake: dob}
+  MRZ:               {threshold: 0.50, fake: mrz}
+  URL:               {threshold: 0.50, fake: url}         # company websites identify the org
+
+# Terms NEVER redacted even if a recognizer flags them (regulators, public bodies,
+# generic corporate-form words, and document-structural vocabulary).
+allowlist:
+  - SEBI
+  - Securities and Exchange Board of India
+  - BSE
+  - BSE Limited
+  - NSE
+  - National Stock Exchange of India Limited
+  - Reserve Bank of India
+  - RBI
+  - Registrar of Companies
+  - RoC
+  - Government of India
+  - Income Tax Department
+  - Companies Act
+  - SEBI ICDR Regulations
+  - India
+  - Maharashtra          # bare state/country names: keeping geography readable;
+  - Mumbai               # full street addresses are still redacted as spans
+  - Pune
+  - Delhi
+  - New Delhi
+  - Bhopal
+  - Madhya Pradesh
+  - US
+  - USA
+  - U.S.
+  - UK
+  - U.K.
+  - EU
+  - UPI
+  - NSDL
+  - CDSL
+  # ID-type LABEL words — the labels are never PII, only their values are.
+  - PAN
+  - CIN
+  - DIN
+  - SSN
+  - KYC
+  - Aadhaar
+  - Aadhar
+  - IFSC
+  - GST
+  - TAN
+  - DOB
+  - IPO
+  - DRHP
+  - RHP
+  # role/label words NER sometimes tags as PERSON/ORG
+  - Customer
+  - Agent
+  - Director
+  - Directors
+  - Chairman
+  - Manager
+  - Promoter
+  - Promoters
+  - Company
+  - Registrar
+  - Trustee
+  - Auditor
+  - Shareholder
+  - Signature
+  - Name
+  - Father's Name
+  - Date of Birth
+  # form/ID-card vocabulary (headers/field labels OCR'd from forms, cards)
+  - Certificate
+  - Enrolment
+  - Update
+  - Resident
+  - Certifier
+  - Aadhaar Enrolment
+  - Aadhaar Number
+  - Office Stamp
+  - Income Tax Department
+  - Govt. of India
+  - Government of India
+  - House
+  - Landmark
+  - Village
+  - Town
+  - City
+  - District
+  - State
+  - Post Office
+  - Full Name
+  - Contact Number
+  - Office Address
+  - Designation
+  - Resident Photo
+  - Resident's Signature
+  - PIN Code
+  - Street
+  - Road
+  - Lane
+  - Area
+  - Locality
+  - Sector
+
+# Regex allowlist (structural tokens that look like PII to weak patterns)
+allowlist_patterns:
+  - '^page \d+$'
+  - '^\[\]$'
+  # statute/regulation citations are law, not PII
+  - '^.*\(enrolment and update\).*$'
+  - '^.*(act|regulations?|rules),? \d{4}.*$'
+  - '^schedule [ivx]+.*$'
+  - '^certificate for .*$'
+
+# Not-PII-by-policy note (explicitly documented choice, see README):
+# order numbers, ticket numbers, share counts, monetary amounts, corporate event
+# dates (incorporation/board resolutions) are NOT redacted.
+
+# Deterministic mapping key — change to re-key the entire fake universe.
+# Overridden by env PII_REDACTOR_SECRET if set.
+mapping_secret: "pii-redactor-default-key"
+
+# Faker locale for generated identities
+faker_locale: en_IN
+
+# OCR settings
+ocr:
+  dpi: 200                # render DPI for rasterized pages (must match pixel->point math)
+  chunk_pages: 24         # restart OCR process every N pages (CPU memory-growth mitigation)
+  min_confidence: 0.30    # drop OCR lines below this rec_score
+
+# ID-document (image) handling: mask these layout regions on image-dominant pages
+id_document:
+  mask_labels: [image, figure, seal, qr_code, photo, signature]
